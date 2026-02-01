@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étape 1 - Le plus beau</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e3f2fd;
+            text-align: center;
+        }
+        .quiz-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+            align-items: center;
+        }
+        button {
+            padding: 15px;
+            border: 2px solid #2196f3;
+            background: white;
+            color: #2196f3;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        #philippe-btn {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-6px) rotate(-1deg); }
+            50% { transform: translateX(6px) rotate(1deg); }
+            75% { transform: translateX(-6px) rotate(-1deg); }
+            100% { transform: translateX(0); }
+        }
+
+        .vibrate {
+            animation: shake 0.3s ease-in-out infinite;
+            background-color: #f1f8e9 !important;
+        }
+
+        #msg { 
+            margin-top: 25px; 
+            font-size: 1.1rem;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+        
+        .indice-box {
+            background-color: #fff9c4;
+            border: 2px dashed #fbc02d;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none; /* Caché au début */
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>Première Énigme</h2>
+    <p>D'après les statistiques mondiales les plus sérieuses...<br><b>Qui est le plus beau ?</b></p>
+    
+    <div class="options">
+        <button onclick="check(false)">Léon Marchand</button>
+        <button id="philippe-btn" onclick="check(true)">Philippe</button>
+        <button onclick="check(false)">Jannik Sinner</button>
+        <button onclick="check(false)">Philip Crane</button>
+    </div>
+    
+    <p id="msg"></p>
+    
+    <div id="indice" class="indice-box">
+        🔍 <b>PREMIER INDICE CLÉ :</b> La lettre <strong>L</strong>
+    </div>
+</div>
+
+<script>
+    let philippeSize = 16;
+    const philippeBtn = document.getElementById('philippe-btn');
+    const msg = document.getElementById('msg');
+    const indiceBox = document.getElementById('indice');
+
+    function check(isCorrect) {
+        if (isCorrect) {
+            philippeBtn.classList.remove('vibrate');
+            msg.style.color = "#2e7d32";
+            msg.innerHTML = "Évidemment ! Quelle question... 😉<br>Prends un screen pour valider l'étape auprès de Philippe !";
+            
+            // Afficher l'indice clé
+            indiceBox.style.display = "block";
+            
+            // Style final du bouton
+            philippeBtn.style.transform = "scale(1.1)";
+            philippeBtn.style.backgroundColor = "#4caf50";
+            philippeBtn.style.color = "white";
+        } else {
+            msg.style.color = "#d32f2f";
+            msg.innerText = "Erreur fatale ! La réponse est sous tes yeux... 👀";
+            
+            philippeBtn.classList.add('vibrate');
+            philippeSize += 8;
+            philippeBtn.style.fontSize = philippeSize + "px";
+        }
+    }
+</script>
+
+</body>
+</html>
